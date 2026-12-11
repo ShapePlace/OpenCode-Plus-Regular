@@ -20,8 +20,15 @@ OpenCode Plus is inspired by the official [OpenCode Font](https://opencode.ai/fo
 
 ### V2
 - Includes everything from V1
-- Adds punctuation/symbols: ```? . , ! ; : ' " * / \ ) ( + - = × ÷ _ # [ ] { } | ~ ` • ° ^ ∆ $ @ &```
-- Adds icons/marks: `🙂 🙃 🙁 😑 😐 😀 😒 😠 ❤️ ⭐ 💢 🔒 🔓 ♦️ ↑ ↓ → ← ❎ ✔️`
+- Adds punctuation/symbols:
+```
+? . , ! ; : ' " * / \ ) ( + - = × ÷ _ # [ ] { } | ~ ` • ° ^ ∆ $ @ &
+```
+
+- Adds icons/marks: 
+```
+🙂 🙃 🙁 😑 😐 😀 😒 😠 ❤️ ⭐ 💢 🔒 🔓 ♦️ ↑ ↓ → ← ❎ ✔️
+```
 - Available as TTF, OTF, WOFF, WOFF2, SVG and BDF
 
 ## Download V1
