@@ -62,3 +62,7 @@ Copy the `font/woff2` and `font/woff` folders into your project, keeping the pat
 
 - [Official OpenCode Font](https://opencode.ai/font)
 - [OpenCode on GitHub](https://github.com/anomalyco/opencode)
+
+## License
+
+Fan-made font by ShapePlace, hand-drawn pixel by pixel and based on the OpenCode logo. Licensed under the [SIL Open Font License 1.1](OFL.txt): free to use and modify, but the font may not be sold on its own. The OpenCode name, logo and official font belong to their respective owners.
