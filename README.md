@@ -17,18 +17,31 @@ OpenCode Plus is inspired by the official [OpenCode Font](https://opencode.ai/fo
 - Lowercase input renders with the same glyphs as uppercase
 - Available as TTF, OTF, WOFF, WOFF2, SVG and BDF
 
+- V2 Has `A–Z`, `0-9`, almost all symbols and some emoji
+
 > **Note:** punctuation and non-Latin scripts are not supported yet.
 
-## Download
+## Download V1
 
 | Format | File | Best for |
 | --- | --- | --- |
-| TTF | [OpenCodePlus-Regular.ttf](font/ttf/OpenCodePlus-Regular.ttf) | Desktop apps |
-| OTF | [OpenCodePlus-Regular.otf](font/otf/OpenCodePlus-Regular.otf) | Design tools |
-| WOFF2 | [OpenCodePlus-Regular.woff2](font/woff2/OpenCodePlus-Regular.woff2) | Modern browsers |
-| WOFF | [OpenCodePlus-Regular.woff](font/woff/OpenCodePlus-Regular.woff) | Older browsers |
-| SVG | [OpenCodePlus-Regular.svg](font/svg/OpenCodePlus-Regular.svg) | Legacy SVG fonts |
-| BDF | [OpenCodePlus-Regular.bdf](font/bdf/OpenCodePlus-Regular.bdf) | Bitmap and embedded use |
+| TTF | [OpenCodePlus-Regular-V1.ttf](font/V1/ttf/OpenCodePlus-Regular.ttf) | Desktop apps |
+| OTF | [OpenCodePlus-Regular-V1.otf](font/V1/otf/OpenCodePlus-Regular.otf) | Design tools |
+| WOFF2 | [OpenCodePlus-Regular-V1.woff2](font/V1/woff2/OpenCodePlus-Regular.woff2) | Modern browsers |
+| WOFF | [OpenCodePlus-Regular-V1.woff](font/V1/woff/OpenCodePlus-Regular.woff) | Older browsers |
+| SVG | [OpenCodePlus-Regular-V1.svg](font/V1/svg/OpenCodePlus-Regular.svg) | Legacy SVG fonts |
+| BDF | [OpenCodePlus-Regular-V1.bdf](font/V1/bdf/OpenCodePlus-Regular.bdf) | Bitmap and embedded use |
+
+# Download V2
+
+| Format | File | Best for |
+| --- | --- | --- |
+| TTF | [OpenCodePlus-Regular-V2.ttf](font/V2/ttf/OpenCodePlus-Regular.ttf) | Desktop apps |
+| OTF | [OpenCodePlus-Regular-V2.otf](font/V2/otf/OpenCodePlus-Regular.otf) | Design tools |
+| WOFF2 | [OpenCodePlus-Regular-V2.woff2](font/V2/woff2/OpenCodePlus-Regular.woff2) | Modern browsers |
+| WOFF | [OpenCodePlus-Regular-V2.woff](font/V2/woff/OpenCodePlus-Regular.woff) | Older browsers |
+| SVG | [OpenCodePlus-Regular-V2.svg](font/V2/svg/OpenCodePlus-Regular.svg) | Legacy SVG fonts |
+| BDF | [OpenCodePlus-Regular-V2.bdf](font/V2/bdf/OpenCodePlus-Regular.bdf) | Bitmap and embedded use |
 
 ## Installation
 
@@ -40,13 +53,15 @@ Download the TTF or OTF file, then:
 
 ## Web usage
 
-Copy the `font/woff2` and `font/woff` folders into your project, keeping the paths:
+(font/../woff2 or font/../wof — this ".." say that you can use other versions, for example V1 and V2)
+
+Copy the `font/../woff2` and `font/../woff` folders into your project, keeping the paths:
 
 ```css
 @font-face {
   font-family: "OpenCode Plus";
-  src: url("font/woff2/OpenCodePlus-Regular.woff2") format("woff2"),
-       url("font/woff/OpenCodePlus-Regular.woff") format("woff");
+  src: url("font/../woff2/OpenCodePlus-Regular.woff2") format("woff2"),
+       url("font/../woff/OpenCodePlus-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
