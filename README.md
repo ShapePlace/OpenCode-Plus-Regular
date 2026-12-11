@@ -25,23 +25,23 @@ OpenCode Plus is inspired by the official [OpenCode Font](https://opencode.ai/fo
 
 | Format | File | Best for |
 | --- | --- | --- |
-| TTF | [OpenCodePlus-Regular-V1.ttf](font/V1/ttf/OpenCodePlus-Regular.ttf) | Desktop apps |
-| OTF | [OpenCodePlus-Regular-V1.otf](font/V1/otf/OpenCodePlus-Regular.otf) | Design tools |
-| WOFF2 | [OpenCodePlus-Regular-V1.woff2](font/V1/woff2/OpenCodePlus-Regular.woff2) | Modern browsers |
-| WOFF | [OpenCodePlus-Regular-V1.woff](font/V1/woff/OpenCodePlus-Regular.woff) | Older browsers |
-| SVG | [OpenCodePlus-Regular-V1.svg](font/V1/svg/OpenCodePlus-Regular.svg) | Legacy SVG fonts |
-| BDF | [OpenCodePlus-Regular-V1.bdf](font/V1/bdf/OpenCodePlus-Regular.bdf) | Bitmap and embedded use |
+| TTF | [OpenCodePlus-Regular-V1.ttf](font/V1/ttf/OpenCodePlus-Regular-V1.ttf) | Desktop apps |
+| OTF | [OpenCodePlus-Regular-V1.otf](font/V1/otf/OpenCodePlus-Regular-V1.otf) | Design tools |
+| WOFF2 | [OpenCodePlus-Regular-V1.woff2](font/V1/woff2/OpenCodePlus-Regular-V1.woff2) | Modern browsers |
+| WOFF | [OpenCodePlus-Regular-V1.woff](font/V1/woff/OpenCodePlus-Regular-V1.woff) | Older browsers |
+| SVG | [OpenCodePlus-Regular-V1.svg](font/V1/svg/OpenCodePlus-Regular-V1.svg) | Legacy SVG fonts |
+| BDF | [OpenCodePlus-Regular-V1.bdf](font/V1/bdf/OpenCodePlus-Regular-V1.bdf) | Bitmap and embedded use |
 
 # Download V2
 
 | Format | File | Best for |
 | --- | --- | --- |
-| TTF | [OpenCodePlus-Regular-V2.ttf](font/V2/ttf/OpenCodePlus-Regular.ttf) | Desktop apps |
-| OTF | [OpenCodePlus-Regular-V2.otf](font/V2/otf/OpenCodePlus-Regular.otf) | Design tools |
-| WOFF2 | [OpenCodePlus-Regular-V2.woff2](font/V2/woff2/OpenCodePlus-Regular.woff2) | Modern browsers |
-| WOFF | [OpenCodePlus-Regular-V2.woff](font/V2/woff/OpenCodePlus-Regular.woff) | Older browsers |
-| SVG | [OpenCodePlus-Regular-V2.svg](font/V2/svg/OpenCodePlus-Regular.svg) | Legacy SVG fonts |
-| BDF | [OpenCodePlus-Regular-V2.bdf](font/V2/bdf/OpenCodePlus-Regular.bdf) | Bitmap and embedded use |
+| TTF | [OpenCodePlus-Regular-V2.ttf](font/V2/ttf/OpenCodePlus-Regular-V2.ttf) | Desktop apps |
+| OTF | [OpenCodePlus-Regular-V2.otf](font/V2/otf/OpenCodePlus-Regular-V2.otf) | Design tools |
+| WOFF2 | [OpenCodePlus-Regular-V2.woff2](font/V2/woff2/OpenCodePlus-Regular-V2.woff2) | Modern browsers |
+| WOFF | [OpenCodePlus-Regular-V2.woff](font/V2/woff/OpenCodePlus-Regular-V2.woff) | Older browsers |
+| SVG | [OpenCodePlus-Regular-V2.svg](font/V2/svg/OpenCodePlus-Regular-V2.svg) | Legacy SVG fonts |
+| BDF | [OpenCodePlus-Regular-V2.bdf](font/V2/bdf/OpenCodePlus-Regular-V2.bdf) | Bitmap and embedded use |
 
 ## Installation
 
