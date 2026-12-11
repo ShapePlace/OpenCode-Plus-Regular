@@ -1,4 +1,53 @@
-<tr>
-    <td align="center">
-<img alt="" width="400" src="https://github.com/ShapePlace/OpenCode-Plus-Regular/blob/main/title.png" alt=""></img>
-</td>
+<p align="center">
+  <img src="title.png" width="400" alt="OpenCode Plus Regular">
+</p>
+
+<p align="center">A minimal pixel font with Latin letters and digits.</p>
+
+## Features
+
+- Blocky, grid-based glyphs of varying widths
+- Characters: `A–Z`, `0–9` and space
+- Lowercase input renders with the same glyphs as uppercase
+- Available as TTF, OTF, WOFF, WOFF2, SVG and BDF
+
+> **Note:** punctuation and non-Latin scripts are not supported yet.
+
+## Download
+
+| Format | File | Best for |
+| --- | --- | --- |
+| TTF | [OpenCodePlus-Regular.ttf](font/ttf/OpenCodePlus-Regular.ttf) | Desktop apps |
+| OTF | [OpenCodePlus-Regular.otf](font/otf/OpenCodePlus-Regular.otf) | Design tools |
+| WOFF2 | [OpenCodePlus-Regular.woff2](font/woff2/OpenCodePlus-Regular.woff2) | Modern browsers |
+| WOFF | [OpenCodePlus-Regular.woff](font/woff/OpenCodePlus-Regular.woff) | Older browsers |
+| SVG | [OpenCodePlus-Regular.svg](font/svg/OpenCodePlus-Regular.svg) | Legacy SVG fonts |
+| BDF | [OpenCodePlus-Regular.bdf](font/bdf/OpenCodePlus-Regular.bdf) | Bitmap and embedded use |
+
+## Installation
+
+Download the TTF or OTF file, then:
+
+- **Windows:** right-click the file and select **Install**
+- **macOS:** double-click the file and click **Install Font**
+- **Linux:** copy the file to `~/.local/share/fonts/` and run `fc-cache -f`
+
+## Web usage
+
+Copy the `font/woff2` and `font/woff` folders into your project, keeping the paths:
+
+```css
+@font-face {
+  font-family: "OpenCode Plus";
+  src: url("font/woff2/OpenCodePlus-Regular.woff2") format("woff2"),
+       url("font/woff/OpenCodePlus-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.pixel-title {
+  font-family: "OpenCode Plus", monospace;
+  font-size: 80px;
+}
+```
