@@ -40,17 +40,27 @@ of 0/1 values.
 
 Usage
 -----
-  # Build with defaults (v2 files in /home/user)
+  # Build V2 (default, repo layout)
   python3 build_font.py
 
-  # Build from explicit files
-  python3 build_font.py --map ./opencode_plus_font_map.json --font-json ./opencode_plus_font.json
+  # Build V1 (repo layout)
+  python3 build_font.py \
+    --map font/V1/OpenCodePlus-Regular-V1.map.json \
+    --font-json font/V1/OpenCodePlus-Regular-V1.font.json \
+    --out-dir font/V1 \
+    --out-name OpenCodePlus-Regular-V1 \
+    --version 1.000
 
-  # Build into a custom output directory / name / version
-  python3 build_font.py --out-dir ./dist --family "OpenCode Plus" --style Regular --version 2.000
+  # Build V2 explicitly (repo layout)
+  python3 build_font.py \
+    --map font/V2/OpenCodePlus-Regular-V2.map.json \
+    --font-json font/V2/OpenCodePlus-Regular-V2.font.json \
+    --out-dir font/V2 \
+    --out-name OpenCodePlus-Regular-V2 \
+    --version 2.000
 
-  # Example: build a v1 set (if you have v1 map/json files)
-  python3 build_font.py --map ./v1_map.json --font-json ./v1_font.json --version 1.000
+  # Flat output (all formats in one folder)
+  python3 build_font.py --layout flat --out-dir dist --out-name OpenCodePlus-Regular-V2
 
 Requirements
 ------------
@@ -374,8 +384,20 @@ def build(args) -> None:
         version=f"Version {version_str}",
     )
 
-    os.makedirs(args.out_dir, exist_ok=True)
-    base = os.path.join(args.out_dir, args.out_name)
+    layout = getattr(args, 'layout', 'flat')
+    if layout == 'repo':
+        # Repo layout: <out-dir>/<format>/<name>.<ext>
+        fmt_dirs = {}
+        for fmt in ('ttf', 'otf', 'woff', 'woff2', 'svg', 'bdf'):
+            d = os.path.join(args.out_dir, fmt)
+            os.makedirs(d, exist_ok=True)
+            fmt_dirs[fmt] = os.path.join(d, args.out_name + '.' + fmt)
+    else:
+        os.makedirs(args.out_dir, exist_ok=True)
+        fmt_dirs = {fmt: os.path.join(args.out_dir, args.out_name + '.' + fmt) for fmt in ('ttf', 'otf', 'woff', 'woff2', 'svg', 'bdf')}
+
+    def out_path(fmt):
+        return fmt_dirs[fmt]
 
     # ---- TTF ----
     fb = FontBuilder(unitsPerEm=1000, isTTF=True)
@@ -400,8 +422,8 @@ def build(args) -> None:
                 sTypoAscender=800, sTypoDescender=-200, usBreakChar=32, fsSelection=0b1000000)
     fb.setupPost()
     add_uvs(fb.font, entries)
-    fb.font.save(base + '.ttf')
-    print(f'TTF ok   {len(glyph_order)} glyphs -> {base}.ttf')
+    fb.font.save(out_path('ttf'))
+    print(f"TTF ok   {len(glyph_order)} glyphs -> {out_path('ttf')}")
 
     # ---- OTF ----
     fb2 = FontBuilder(unitsPerEm=1000, isTTF=False)
@@ -428,20 +450,20 @@ def build(args) -> None:
                  sTypoAscender=800, sTypoDescender=-200, usBreakChar=32, fsSelection=0b1000000)
     fb2.setupPost()
     add_uvs(fb2.font, entries)
-    fb2.font.save(base + '.otf')
-    print(f'OTF ok   -> {base}.otf')
+    fb2.font.save(out_path('otf'))
+    print(f"OTF ok   -> {out_path('otf')}")
 
     # ---- WOFF / WOFF2 (from TTF) ----
-    ttf_woff = TTFont(base + '.ttf')
+    ttf_woff = TTFont(out_path('ttf'))
     ttf_woff.flavor = 'woff'
-    ttf_woff.save(base + '.woff')
-    print(f'WOFF ok  -> {base}.woff')
+    ttf_woff.save(out_path('woff'))
+    print(f"WOFF ok  -> {out_path('woff')}")
 
     try:
-        ttf_woff2 = TTFont(base + '.ttf')
+        ttf_woff2 = TTFont(out_path('ttf'))
         ttf_woff2.flavor = 'woff2'
-        ttf_woff2.save(base + '.woff2')
-        print(f'WOFF2 ok -> {base}.woff2')
+        ttf_woff2.save(out_path('woff2'))
+        print(f"WOFF2 ok -> {out_path('woff2')}")
     except Exception as e:
         print(f'WOFF2 skipped ({e}). Install brotli: pip install brotli')
 
@@ -481,8 +503,8 @@ def build(args) -> None:
     svg.append('</font>')
     svg.append('</defs>')
     svg.append('</svg>')
-    open(base + '.svg', 'w', encoding='utf-8').write('\n'.join(svg))
-    print(f'SVG ok   -> {base}.svg')
+    open(out_path('svg'), 'w', encoding='utf-8').write('\n'.join(svg))
+    print(f"SVG ok   -> {out_path('svg')}")
 
     # ---- BDF (bitmap) ----
     bands = _detect_bands(mapping)
@@ -542,8 +564,8 @@ def build(args) -> None:
             bdf.append(row)
         bdf.append('ENDCHAR')
     bdf.append('ENDFONT')
-    open(base + '.bdf', 'w', encoding='utf-8').write('\n'.join(bdf))
-    print(f'BDF ok   -> {base}.bdf')
+    open(out_path('bdf'), 'w', encoding='utf-8').write('\n'.join(bdf))
+    print(f"BDF ok   -> {out_path('bdf')}")
 
     print('Done.')
 
@@ -554,23 +576,43 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
+  # Build V2 (default, repo layout)
   python3 build_font.py
-  python3 build_font.py --map v1_map.json --font-json v1_font.json --version 1.000
-  python3 build_font.py --map opencode_plus_font_map.json --font-json opencode_plus_font.json --version 2.000 --out-dir ./dist
+
+  # Build V1
+  python3 build_font.py --map font/V1/OpenCodePlus-Regular-V1.map.json --font-json font/V1/OpenCodePlus-Regular-V1.font.json --out-dir font/V1 --out-name OpenCodePlus-Regular-V1 --version 1.000
+
+  # Build into a flat dist folder
+  python3 build_font.py --layout flat --out-dir dist --out-name OpenCodePlus-Regular-V2
 """,
     )
-    p.add_argument('--map', default='/home/user/opencode_plus_font_map.json',
-                   help='Path to glyph map JSON (default: /home/user/opencode_plus_font_map.json)')
-    p.add_argument('--font-json', default='/home/user/opencode_plus_font.json',
-                   help='Path to bitmap font JSON (default: /home/user/opencode_plus_font.json)')
-    p.add_argument('--out-dir', default='/home/user',
-                   help='Output directory (default: /home/user)')
-    p.add_argument('--out-name', default='OpenCodePlus-Regular',
-                   help='Output file base name without extension (default: OpenCodePlus-Regular)')
+    p.add_argument('--map', default='font/V2/OpenCodePlus-Regular-V2.map.json',
+                   help='Path to glyph map JSON (default: font/V2/OpenCodePlus-Regular-V2.map.json)')
+    p.add_argument('--font-json', default='font/V2/OpenCodePlus-Regular-V2.font.json',
+                   help='Path to bitmap font JSON (default: font/V2/OpenCodePlus-Regular-V2.font.json)')
+    p.add_argument('--out-dir', default='font/V2',
+                   help='Output directory (default: font/V2)')
+    p.add_argument('--out-name', default='OpenCodePlus-Regular-V2',
+                   help='Output file base name without extension (default: OpenCodePlus-Regular-V2)')
     p.add_argument('--family', default='OpenCode Plus', help='Font family name')
     p.add_argument('--style', default='Regular', help='Font style name')
     p.add_argument('--version', default='2.000', help='Font version string (e.g. 1.000, 2.000)')
+    p.add_argument('--layout', choices=['repo', 'flat'], default='repo',
+                   help='Output layout: "repo" writes into <out-dir>/<format>/<name>.<ext> (default), "flat" writes into <out-dir>/<name>.<ext>')
     args = p.parse_args()
+
+    # Convenience fallbacks for local/flat workspace usage.
+    if not os.path.exists(args.map):
+        for cand in ('opencode_plus_font_map.json', 'OpenCodePlus-Regular-V2.map.json', '/home/user/opencode_plus_font_map.json'):
+            if os.path.exists(cand):
+                args.map = cand
+                break
+    if not os.path.exists(args.font_json):
+        for cand in ('opencode_plus_font.json', 'OpenCodePlus-Regular-V2.font.json', '/home/user/opencode_plus_font.json'):
+            if os.path.exists(cand):
+                args.font_json = cand
+                break
+
     build(args)
 
 

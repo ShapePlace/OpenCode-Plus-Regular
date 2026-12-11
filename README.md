@@ -10,16 +10,19 @@ OpenCode Plus is inspired by the official [OpenCode Font](https://opencode.ai/fo
 
 > This is an independent project, not affiliated with or endorsed by OpenCode or Anomaly.
 
-## Features
+## Versions
 
+### V1
 - Blocky, grid-based glyphs of varying widths
 - Characters: `A–Z`, `0–9` and space
 - Lowercase input renders with the same glyphs as uppercase
+- Punctuation and non-Latin scripts are not supported
+
+### V2
+- Includes everything from V1
+- Adds punctuation/symbols: `? . , ! ; : ' " * / \ ) ( + - = × ÷ _ # [ ] { } | ~ \` • ° ^ ∆ $ @ &`
+- Adds icons/marks: `🙂 🙃 🙁 😑 😐 😀 😒 😠 ❤️ ⭐ 💢 🔒 🔓 ♦️ ↑ ↓ → ← ❎ ✔️`
 - Available as TTF, OTF, WOFF, WOFF2, SVG and BDF
-
-- V2 Has `A–Z`, `0-9`, almost all symbols and some emoji
-
-> **Note:** punctuation and non-Latin scripts are not supported yet.
 
 ## Download V1
 
@@ -32,7 +35,7 @@ OpenCode Plus is inspired by the official [OpenCode Font](https://opencode.ai/fo
 | SVG | [OpenCodePlus-Regular-V1.svg](font/V1/svg/OpenCodePlus-Regular-V1.svg) | Legacy SVG fonts |
 | BDF | [OpenCodePlus-Regular-V1.bdf](font/V1/bdf/OpenCodePlus-Regular-V1.bdf) | Bitmap and embedded use |
 
-# Download V2
+## Download V2
 
 | Format | File | Best for |
 | --- | --- | --- |
@@ -53,15 +56,13 @@ Download the TTF or OTF file, then:
 
 ## Web usage
 
-(font/../woff2 or font/../wof — this ".." say that you can use other versions, for example V1 and V2)
-
-Copy the `font/../woff2` and `font/../woff` folders into your project, keeping the paths:
+Copy the WOFF2/WOFF files into your project (V1 or V2), then use `@font-face`:
 
 ```css
 @font-face {
   font-family: "OpenCode Plus";
-  src: url("font/../woff2/OpenCodePlus-Regular.woff2") format("woff2"),
-       url("font/../woff/OpenCodePlus-Regular.woff") format("woff");
+  src: url("font/V2/woff2/OpenCodePlus-Regular-V2.woff2") format("woff2"),
+       url("font/V2/woff/OpenCodePlus-Regular-V2.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -72,6 +73,46 @@ Copy the `font/../woff2` and `font/../woff` folders into your project, keeping t
   font-size: 80px;
 }
 ```
+
+For V1, use `font/V1/woff2/OpenCodePlus-Regular-V1.woff2` and `font/V1/woff/OpenCodePlus-Regular-V1.woff` instead.
+
+## Build from source
+
+Requirements:
+
+```bash
+pip install fonttools brotli
+```
+
+Build V2 (default):
+
+```bash
+python3 build_font.py
+```
+
+Build V1:
+
+```bash
+python3 build_font.py \
+  --map font/V1/OpenCodePlus-Regular-V1.map.json \
+  --font-json font/V1/OpenCodePlus-Regular-V1.font.json \
+  --out-dir dist/V1 \
+  --out-name OpenCodePlus-Regular-V1 \
+  --version 1.000
+```
+
+Build V2 explicitly:
+
+```bash
+python3 build_font.py \
+  --map font/V2/OpenCodePlus-Regular-V2.map.json \
+  --font-json font/V2/OpenCodePlus-Regular-V2.font.json \
+  --out-dir dist/V2 \
+  --out-name OpenCodePlus-Regular-V2 \
+  --version 2.000
+```
+
+The builder reads the `.map.json` (glyph boxes) and `.font.json` (bitmap grid) files and generates TTF/OTF/WOFF/WOFF2/SVG/BDF.
 
 ## Links
 
