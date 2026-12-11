@@ -4,6 +4,12 @@
 
 <p align="center">A minimal pixel font with Latin letters and digits.</p>
 
+## About
+
+OpenCode Plus is inspired by the official [OpenCode Font](https://opencode.ai/font), a six-letter typeface (`o p e n c d`) cut from the wordmark of [OpenCode](https://github.com/anomalyco/opencode). This project covers the full Latin alphabet and digits.
+
+> This is an independent project, not affiliated with or endorsed by OpenCode or Anomaly.
+
 ## Features
 
 - Blocky, grid-based glyphs of varying widths
@@ -51,3 +57,8 @@ Copy the `font/woff2` and `font/woff` folders into your project, keeping the pat
   font-size: 80px;
 }
 ```
+
+## Links
+
+- [Official OpenCode Font](https://opencode.ai/font)
+- [OpenCode on GitHub](https://github.com/anomalyco/opencode)
