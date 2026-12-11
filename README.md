@@ -2,7 +2,7 @@
   <img src="title.png" width="400" alt="OpenCode Plus Regular">
 </p>
 
-<p align="center">A minimal pixel font with Latin letters and digits.</p>
+<p align="center">A minimal pixel font with Latin letters, digits, punctuation and icons.</p>
 
 ## About
 
